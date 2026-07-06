@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring } from "motion/react";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Menu, Terminal, X } from "lucide-react";
 import { site } from "@/lib/data";
 
 const links = [
@@ -70,7 +70,16 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            title="Open terminal (or press ~)"
+            aria-label="Open interactive terminal from navbar"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-terminal"))}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300 transition-all hover:bg-emerald-400/20 hover:shadow-[0_0_24px_-6px_rgba(52,211,153,0.6)]"
+          >
+            <Terminal size={15} />
+          </button>
           <a
             href={site.cv}
             download
@@ -81,14 +90,24 @@ export default function Navbar() {
           </a>
         </div>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-          className="text-zinc-300 md:hidden"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <button
+            type="button"
+            aria-label="Open interactive terminal from navbar"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-terminal"))}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
+          >
+            <Terminal size={14} />
+          </button>
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={() => setOpen((v) => !v)}
+            className="text-zinc-300"
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
 
       {open ? (
